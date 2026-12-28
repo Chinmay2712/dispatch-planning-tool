@@ -1,6 +1,6 @@
 # Progress Log: Dispatch Planning Tool Assignment
 
-Read this first at the start of every session. Then read `01_Assignment_Brief.md`, and `02_Lecture_Notes.md` when lecture facts are needed.
+Read this first at the start of every session. Then read `01_Assignment_Brief.md`, `02_Lecture_Notes.md` when lecture facts are needed, and `04_Munich_Data.md` for input data.
 Last updated: 28 Dec 2026
 
 ## Working rules (set by the user)
@@ -8,18 +8,20 @@ Last updated: 28 Dec 2026
 2. Do not create any file without the user's permission.
 3. Keep this progress file up to date and read it at the start.
 4. Log prompts, checks and errors in `03_AI_Prompt_Log.md` (added 28 Dec 2026).
+5. Commits and pull requests carry only the student's name: no AI co-author line and no AI mention in the message (added 28 Dec 2026).
 
 More rules may be added later.
 
 ## Status
 - Phase: preparation. No specifications or code yet.
 - Deadline: 25 January 2027
-- Team: 3 students. Supply area: Munich (decided 28 Dec 2026).
+- Team: 3 students. Supply area: Munich (decided 28 Dec 2026). Main data gaps closed 28 Dec 2026; rest listed under "Still open".
 
 ## Done
 - 22 Dec 2026: Read the assignment and the 3 lecture PDFs; all are readable.
 - 22 Dec 2026: Created `01_Assignment_Brief.md` (requirements checklist) and `02_Lecture_Notes.md` (condensed lectures).
 - 28 Dec 2026: Filled in Abhishek's status fields in the shared team doc "Project Bijli Vibhag Mahavitran" (https://claude.ai/artifact/6RzBBeeJ4nG4guh3ZVUKmX) from this file.
+- 28 Dec 2026: Created `04_Munich_Data.md` (prices, weather, plants, solar, wind, heat for 2025, with sources).
 
 ## Decisions
 - 28 Dec 2026: **Supply area is Munich** (Abhishek, final). The area comparisons below are kept as evidence; their "NOT decided" labels and rankings are superseded.
@@ -117,6 +119,17 @@ Result: workable. Load file itself was tested on 22 Dec, not reopened on 28 Dec.
 - GuD2 is a back-pressure unit: it cannot run without a use for its heat. Old GuD1 can.
 - Rough test, days in 2025 on which the daily price beat plant cost (range = gas price basis): GuD2 with heat 279-292; old GuD1 with heat 156-199; old GuD1 without heat 4-5. Assumptions: 90% boiler as heat credit, 3 EUR/MWh other costs, flat CO2 price.
 - Open: Nord Block 2 efficiency, waste block output (approx. 52 MW = 412-360), hourly heat demand (model from temperature), start date of new GuD1 (SWM: under construction; UBA list: 2027; GEM lists it as operating).
+
+### Munich data gaps closed (28 Dec 2026, second session)
+All values, checks and sources are in `04_Munich_Data.md`. Where it differs from the workability test above, `04_Munich_Data.md` is newer.
+
+**Still open**
+- Wind: 5 MW is approx. 0.1% of demand. The team must decide how to meet A5; proposal: SWM wind parks elsewhere in Germany as long-term contracts.
+- Gas price basis: hub prices are normally per MWh of higher heating value (Hs), efficiencies use the lower value (Hi). Confirm for the THE series; if so, multiply the gas price by approx. 1.11.
+- Time zones: DWD weather is in UTC, the load file in local time. Convert before combining.
+- Block 2 efficiency on gas; efficiency of Freimann and the waste blocks.
+- The 28 Dec cost test must be repeated: it used old GuD1 with its steam turbine, GuD2 before new turbines, and a flat CO2 price.
+- Imbalance prices (reBAP) for balancing energy: not checked.
 
 ## Next step
 Write the specifications for Munich, before any code.

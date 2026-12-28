@@ -1,7 +1,7 @@
 # AI Prompt and Verification Log
 
 Evidence for the video and paper (brief items B1-B7, C1, C2). Read `00_Progress.md` first.
-Started 28 Dec 2026. AI used so far: Claude Opus 5.6. All entries so far come from one chat.
+Started 28 Dec 2026. AI used so far: Claude Opus 5.6. P1-P10 come from one chat, P11 from a second one.
 
 ## How we use this file
 1. Log the whole cycle, not only the good prompts: **spec -> prompt -> result -> check -> fix**. The assignment asks for weaknesses, errors and corrections too.
@@ -93,6 +93,22 @@ Started 28 Dec 2026. AI used so far: Claude Opus 5.6. All entries so far come fr
 - **Check:** fields were empty before writing; compared with the progress file. Open point: our old GuD1 estimate uses 269 MW, while Chinmay's net figures in the doc imply 196 MW (616-420)
 - **Rating:** GOOD | Team confirmed: [ ]
 
+### P11. Close the Munich data gaps (28 Dec 2026) [VIDEO]
+- **Spec:** A2, A5, A7
+- **Prompt:** "Close data gaps first"
+- **Result:** complete 2025 power, gas and CO2 prices; plant list with net capacity; PV split by household; most plant efficiencies
+- **Check:** Nord gross capacity 412.9 MW vs 412 MW published; CO2 mean 73.50 vs 73.86 EUR/t; PV 248.4 vs "almost 240" MWp. Errors E10-E12 found
+- **Rating:** PARTLY, four items still open | Team confirmed: [ ]
+- **Lesson:** the short prompt worked because the gaps were already listed in `00_Progress.md`
+
+### P12. Put the data into one file (28 Dec 2026)
+- **Spec:** A2, A3
+- **Prompt:** "also can you create a file for thw data you extracted and closed the gaps on?"
+- **Result:** `04_Munich_Data.md` with values, status, checks, limits and sources
+- **Check:** monthly values average back to the yearly values; solar types add up to the total; error E13 found
+- **Rating:** GOOD | Team confirmed: [ ]
+- **Lesson:** writing data down with its source exposed a gap in the register query
+
 ## Part 2: Errors found and fixed
 
 | ID | Date | Step | Spec / prompt | Problem found | Fix | How verified |
@@ -106,6 +122,10 @@ Started 28 Dec 2026. AI used so far: Claude Opus 5.6. All entries so far come fr
 | E7 | 22 Dec 2026 | Load file check, Cologne 2025 | Check completeness, skipped rows, min/max, sums | Column says kW but holds kWh per 15 min; used as is, power is 4 times too low | Multiply by 4 to get kW | Max x 4 = 927.4 MW, equals the published peak of 927,435 kW |
 | E8 | 22 Dec 2026 | Load file check, Frankfurt 2025 | Same | PDF summary and CSV disagree on HV feed-in | Use the CSV | Upstream 4,636.8 + feed-in 493.6 = 5,130.4 GWh = demand 5,121.1 + losses 9.3 GWh |
 | E9 | 28 Dec 2026 | Munich cost test (exploratory script, not saved) | Compare estimated plant cost with 2025 daily prices | Heat credit decides the result: same plant is competitive on 156-199 days with it and 4-5 days without it | Specify heat income explicitly in the merit order | Monthly averages of the 365 prices match SMARD monthly values within 0.11 EUR/MWh |
+| E10 | 28 Dec 2026 | Munich plant data | Find open plant facts | AI ERROR: the first cost test used outdated plants. Old GuD1 was counted with its steam turbine (shut down 2024), GuD2 with its old gas turbines (43% instead of 47.1%) | Use the current Kraftwerksliste and SWM efficiencies; repeat the cost test | 2 x 97.9 = 195.8 MW, matches the 196 MW in the team doc |
+| E11 | 28 Dec 2026 | Register query for Munich PV | Sum PV by type | The location filter was ignored at first and returned plants from Muenster | Correct the filter text; check the municipality of every record | All 31,408 PV units returned are in Munich |
+| E12 | 28 Dec 2026 | Plant search | Find Nord Block 2 data | AI ERROR: a search summary said Block 2 is a coal unit and not a gas unit | Open the primary source | Kraftwerksliste lists it as natural gas; SWM: converted in summer 2024 |
+| E13 | 28 Dec 2026 | Register query for Munich plants | Sum units by type | The query missed all large SWM plants, because the register files them under short area codes without a municipality | Query 09162 and 09184 as well | Gas units then give 721.2 MW, equal to the Kraftwerksliste. No solar units under 09162 |
 
 Best example for the video: **E5**, an error made by the AI itself and caught by comparing with an official total.
 

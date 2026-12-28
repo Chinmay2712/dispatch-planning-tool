@@ -1,6 +1,6 @@
 # Progress Log: Dispatch Planning Tool Assignment
 
-Read this first at the start of every session. Then read `01_Assignment_Brief.md`, `02_Lecture_Notes.md` when lecture facts are needed, and `04_Munich_Data.md` for input data.
+Read this first at the start of every session. Then read `01_Assignment_Brief.md`, `02_Lecture_Notes.md` when lecture facts are needed, `04_Munich_Data.md` for input data, and `05_Project_Plan.md` for schedule, roles and modules.
 Last updated: 28 Dec 2026
 
 ## Working rules (set by the user)
@@ -22,6 +22,7 @@ More rules may be added later.
 - 22 Dec 2026: Created `01_Assignment_Brief.md` (requirements checklist) and `02_Lecture_Notes.md` (condensed lectures).
 - 28 Dec 2026: Filled in Abhishek's status fields in the shared team doc "Project Bijli Vibhag Mahavitran" (https://claude.ai/artifact/6RzBBeeJ4nG4guh3ZVUKmX) from this file.
 - 28 Dec 2026: Created `04_Munich_Data.md` (prices, weather, plants, solar, wind, heat for 2025, with sources).
+- 28 Dec 2026: Read Chinmay's plan and created `05_Project_Plan.md` from it (proposed, not yet agreed by the team). Saakshi's branch had no work yet.
 
 ## Decisions
 - 28 Dec 2026: **Supply area is Munich** (Abhishek, final). The area comparisons below are kept as evidence; their "NOT decided" labels and rankings are superseded.
@@ -129,10 +130,11 @@ All values, checks and sources are in `04_Munich_Data.md`. Where it differs from
 - Time zones: DWD weather is in UTC, the load file in local time. Convert before combining.
 - Block 2 efficiency on gas; efficiency of Freimann and the waste blocks.
 - The 28 Dec cost test must be repeated: it used old GuD1 with its steam turbine, GuD2 before new turbines, and a flat CO2 price.
-- Imbalance prices (reBAP) for balancing energy: not checked.
+- Imbalance prices (reBAP): found and tested by Chinmay (50Hertz, 35,040 values).
 
 ## Next step
-Write the specifications for Munich, before any code.
+1. Team agrees decisions D1-D7 in `05_Project_Plan.md` and sends the questions to the professor (by 30 Dec).
+2. Then write the overall specification, before any code.
 
 ## AI development log
 Moved to `03_AI_Prompt_Log.md` on 28 Dec 2026 (prompts, ratings, errors E1-E9).

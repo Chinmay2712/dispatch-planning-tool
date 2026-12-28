@@ -109,6 +109,14 @@ Started 28 Dec 2026. AI used so far: Claude Opus 5.6. P1-P10 come from one chat,
 - **Rating:** GOOD | Team confirmed: [ ]
 - **Lesson:** writing data down with its source exposed a gap in the register query
 
+### P13. Project plan (28 Dec 2026)
+- **Spec:** B1 (preparation)
+- **Prompt:** "no before that we need to make a proper plan for everything that we need to do" and follow-up "Create the file"
+- **Result:** `05_Project_Plan.md`, based on Chinmay's plan, with listed changes
+- **Check:** every requirement ID of the brief appears in the plan
+- **Rating:** GOOD | Team confirmed: [ ]
+- **Lesson:** reading the teammates' branches first avoided a second, competing plan and closed one data gap (reBAP)
+
 ## Part 2: Errors found and fixed
 
 | ID | Date | Step | Spec / prompt | Problem found | Fix | How verified |

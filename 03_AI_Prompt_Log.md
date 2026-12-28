@@ -117,6 +117,14 @@ Started 28 Dec 2026. AI used so far: Claude Opus 5.6. P1-P10 come from one chat,
 - **Rating:** GOOD | Team confirmed: [ ]
 - **Lesson:** reading the teammates' branches first avoided a second, competing plan and closed one data gap (reBAP)
 
+### P14. Team decisions and demand check (28 Dec 2026) [VIDEO]
+- **Spec:** A1, A2, A15
+- **Prompt (extract):** "D4: how do we match it with the official records. how did you calculate this?" and "explain what EnWG note means, we are layman and not native speakers"
+- **Result:** demand recalculated from all quarter-hours; EnWG task explained in simple words
+- **Check:** file sums equal the published yearly totals at every voltage level; error E14 found
+- **Rating:** GOOD | Team confirmed: [ ]
+- **Lesson:** asking "how did you calculate this?" exposed a wrong definition
+
 ## Part 2: Errors found and fixed
 
 | ID | Date | Step | Spec / prompt | Problem found | Fix | How verified |
@@ -134,6 +142,7 @@ Started 28 Dec 2026. AI used so far: Claude Opus 5.6. P1-P10 come from one chat,
 | E11 | 28 Dec 2026 | Register query for Munich PV | Sum PV by type | The location filter was ignored at first and returned plants from Muenster | Correct the filter text; check the municipality of every record | All 31,408 PV units returned are in Munich |
 | E12 | 28 Dec 2026 | Plant search | Find Nord Block 2 data | AI ERROR: a search summary said Block 2 is a coal unit and not a gas unit | Open the primary source | Kraftwerksliste lists it as natural gas; SWM: converted in summer 2024 |
 | E13 | 28 Dec 2026 | Register query for Munich plants | Sum units by type | The query missed all large SWM plants, because the register files them under short area codes without a municipality | Query 09162 and 09184 as well | Gas units then give 721.2 MW, equal to the Kraftwerksliste. No solar units under 09162 |
+| E14 | 28 Dec 2026 | Munich demand | Define yearly demand | AI ERROR: 6.79 TWh was used as total supply, but this sum also counts power flowing back out of Munich | Use high-voltage load plus feed-in below it: 6,745 GWh | Difference follows the backflow curve (correlation 0.9998); same result as Chinmay (6.74 TWh, 1,129 MW) |
 
 Best example for the video: **E5**, an error made by the AI itself and caught by comparing with an official total.
 

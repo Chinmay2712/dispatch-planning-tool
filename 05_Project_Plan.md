@@ -6,17 +6,19 @@ Deadline: 25 January 2027. Planned submission: 24 January 2027.
 This plan is based on Chinmay's `Dispatch_Project_Plan.md` (branch `chinmay`, folder `Chinmay/`). That file stays the reference for equations, modelling choices, legal notes, and paper and video outlines. Where the two differ, section 8 lists the change.
 Requirement IDs (A1, B1, ...) are defined in `01_Assignment_Brief.md`. Input data is in `04_Munich_Data.md`.
 
-## 1. Decisions the team must make by 30 December
+## 1. Decisions
 
-| ID | Decision | Recommendation | Agreed |
+Answers given by Abhishek on 28 Dec 2026. Chinmay and Saakshi still have to confirm.
+
+| ID | Decision | Answer | Status |
 |---|---|---|---|
-| D1 | Time step, year, interface | 15 minutes, 2025, Streamlit app on top of a separate Python package | [ ] |
-| D2 | Wind (city has only 5 MW) | Contracts with wind parks outside the city, clearly labelled | [ ] |
-| D3 | Old GuD1, 196 MW gas turbines | Leave out of the normal year; test the effect of including it | [ ] |
-| D4 | Definition of demand | One figure for everyone. Abhishek: 6.79 TWh total supply. Chinmay: 6.74 to 6.77 TWh, counted from the high-voltage level | [ ] |
-| D5 | Main AI model | Open. Choose one and record it | [ ] |
-| D6 | Roles | Section 3 | [ ] |
-| D7 | Shared folder structure and team branch | Section 7 | [ ] |
+| D1 | Time step, year, interface | 15 minutes, 2025, Streamlit app on top of a separate Python package | Decided |
+| D2 | Wind (city has only 5 MW) | Contracts with wind parks outside the city, with an on/off switch. Size still open; 10% of demand would need roughly 425 MW | Decided, confirm with professor |
+| D3 | Old GuD1, 196 MW gas turbines | Include it, with an on/off switch | Decided, confirm with professor |
+| D4 | Definition of demand | 6.74 TWh including grid losses, peak 1,129 MW (`04_Munich_Data.md`, section 1) | Decided |
+| D5 | AI models | One AI builds, a different one reviews. Which two is still open | Decided in principle |
+| D6 | Roles | Section 3 is only a suggestion | Later |
+| D7 | Shared folder structure and team branch | Section 7 is only a suggestion | Later, before coding starts |
 
 ## 2. Schedule
 
@@ -64,7 +66,7 @@ Requirement IDs (A1, B1, ...) are defined in `01_Assignment_Brief.md`. Input dat
 | F11 | Economics | Yearly result per plant | Plants add up to the portfolio total | A12 |
 | F12 | Dashboard | Charts, key figures, export | Shown values equal exported values | A8 |
 
-The legal part (A15, EnWG) is not a module. One page of notes links each rule to a tool feature; owner to be agreed.
+The legal part (A15, EnWG) is not a module. See section 5a.
 Tolerances are proposals and are fixed in the specifications.
 
 ## 5. Scenarios
@@ -79,6 +81,23 @@ Tolerances are proposals and are fixed in the specifications.
 
 S1a against S1b shows the difference between planned dispatch and balancing energy: same load, different information.
 The scenario IDs come from Chinmay's plan and differ from the brief's S1-S4. The last column links them.
+
+## 5a. The EnWG note (requirement A15)
+
+The EnWG (Energiewirtschaftsgesetz) is Germany's main energy law. The assignment wants the tool's assumptions to respect it. It does not want a legal analysis.
+**Task:** write about one page: each rule in one simple sentence, and where it appears in the tool. A short version goes into the paper and the video. Owner: open (D6).
+
+| Rule | In simple words | In the tool |
+|---|---|---|
+| Section 1 and 2 | Supply must be as secure, affordable and climate-friendly as possible; energy companies must contribute to this | Demand is covered in every step (F7) |
+| Section 1a | Prices form freely on the market; everyone should keep to their own schedule | Market prices, also negative ones (F7, F8) |
+| Section 6 | The grid operator must be independent from selling and producing power | The tool acts as supplier and plant owner, not as grid operator |
+| Sections 12 and 13 | The transmission grid operator keeps the whole system stable | Only the grid operator activates balancing energy (F9) |
+| Section 20 (1a) | Every supplier needs a balancing group (Bilanzkreis), in which supply and use must match. Its manager pays for deviations | Imbalance and its cost (F9) |
+| Section 22 | Grid operators must buy balancing energy in a fair, market-based way | Explanation of balancing energy prices (F9) |
+| Section 42c | Neighbours may share renewable power | Example of a peer-to-peer contract (F7); assumption for 2025 |
+
+Source: https://www.gesetze-im-internet.de/enwg_2005/ (read on 28 Dec 2026). The law was last changed on 21 Dec 2026, so always give the access date.
 
 ## 6. Working method for every module
 
@@ -131,6 +150,7 @@ Taken over from Chinmay: balancing energy prices (reBAP, 35,040 values, 50Hertz)
 2. May wind and solar parks outside the city count towards the supply portfolio?
 3. Is a simplified heat model for the CHP plants acceptable?
 4. Do references count towards the 3-page limit?
+5. May we include the old GuD1 gas turbines? They are officially listed as operating, but the plant is being replaced.
 
 ## 10. Main risks
 

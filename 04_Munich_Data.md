@@ -1,7 +1,7 @@
 # Munich Data, reference year 2025
 
 Input data for the specifications, with source, check and limits. All sources read on 28 Dec 2026.
-Source IDs [S1] to [S17] are listed in section 8. Open points are tracked in `00_Progress.md`.
+Source IDs [S1] to [S18] are listed in section 8. Open points are tracked in `00_Progress.md`.
 
 **Status labels**
 - **Official**: value taken directly from an official or operator source
@@ -14,13 +14,33 @@ This file holds summaries. The hourly series are not stored in the project; sect
 
 | Item | Value | Status |
 |---|---|---|
-| Total supply 2025 | 6.79 TWh | Own calculation from the 15-min load file [S1] |
+| **Demand 2025 (decided, D4)** | **6,745 GWh, peak 1,129 MW on 16 Dec 2025, 12:45** | Own calculation from the 15-min files [S1] |
+| Same, without 232 GWh grid losses | 6,513 GWh | Same |
+| All feed-in added up | 6,799 GWh, peak 1,134 MW. Do not use as demand | Same |
 | Local generation share | 45.0% | Same |
 | Feed-in at high voltage (large plants) | 2,276 GWh, max 817 MW | Same |
 | High-voltage feed-in January / August | 403 / 40 GWh | Same |
 
 - File errors to handle: the missing hour at the clock change is written as 0; the last row is dated 01.01.2026.
-- These values were tested on 22 Dec 2026 and not reopened on 28 Dec.
+- Recalculated on 28 Dec 2026 from all files.
+
+**How demand is calculated** (GWh, for every quarter-hour, then added up)
+
+| Part | Value |
+|---|---|
+| Load of the high-voltage grid (110 kV) | 5,965.8 |
+| + feed-in at high/medium voltage | 384.7 |
+| + feed-in at medium voltage | 232.5 |
+| + feed-in at low voltage, mainly rooftop solar | 161.6 |
+| **= demand including grid losses** | **6,744.6** |
+
+- The feed-in below 110 kV must be added because it is used locally and never passes the high-voltage grid.
+- Why not 6,799 GWh: that sum also counts power that flows back out of Munich to the national grid. The difference between both curves follows this backflow almost exactly (correlation 0.9998).
+
+**Match with official records**
+- Yearly sums from the files equal the totals SWM Infrastruktur must publish by law (EnWG section 23c) for load, feed-in and losses at every voltage level.
+- SWM gives the city's consumption as 6.15 TWh for 2024 and expects about 6.2 TWh for 2025 [S18]. Our 6.51 TWh without losses is about 5% higher. The grid area also covers some neighbouring municipalities; how much this explains was not calculated.
+- Solar power used directly inside a building is not in the file, so real consumption is slightly higher.
 
 ## 2. Prices 2025, monthly averages
 
@@ -190,5 +210,6 @@ This is roughly 0.1% of demand. How to cover the required wind parks is a team d
 | S15 | SWM, solar energy: https://www.swm.de/unternehmen/solarenergie |
 | S16 | SWM, wind turbine Freimann (read as search result only): https://www.swm.de/unternehmen/magazin/energie/windrad-freimann |
 | S17 | SWM, Konsolidierte Umwelterklaerung 2024: https://www.swm.de/dam/doc/lokales-engagement/konsolidierte-umwelterklaerung-2024.pdf |
+| S18 | SWM, Oekostrom fuer Muenchen: https://www.swm.de/unternehmen/magazin/energie/ausbau-erneuerbarer-energien-muenchen |
 
 **Repeating the register query [S7]:** filter "Gemeindeschluessel" 09162000 for Munich, status "in operation", start date up to the cut-off day. The large SWM plants are filed under the short codes 09162 (Sued, Freimann) and 09184 (Nord), so a query for 09162000 alone misses them.

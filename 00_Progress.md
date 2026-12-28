@@ -27,7 +27,7 @@ More rules may be added later.
 ## Decisions
 - 28 Dec 2026: **Supply area is Munich** (Abhishek, final). The area comparisons below are kept as evidence; their "NOT decided" labels and rankings are superseded.
 - 28 Dec 2026: **The team will work through GitHub** (Abhishek). Repository created by Chinmay: https://github.com/Chinmay2712/dispatch-planning-tool. Abhishek works on branch `Abhishek`; the PDFs are not pushed.
-- Main AI model: open. (Claude suggested Opus 5.6 as the main model; not confirmed by the user.)
+- 28 Dec 2026: Decisions D1 to D5 answered by Abhishek (D4: demand is 6.74 TWh; D5: which two AIs is still open); D6 and D7 later. Details in `05_Project_Plan.md`, section 1. D2 and D3 to be confirmed with the professor.
 
 ## Open questions
 - Supply area: ANSWERED, Munich (28 Dec 2026). Earlier notes: needs at least approx. 5,000 GWh per year. Cologne, Hamburg and Munich were mentioned as candidates, not yet compared.
@@ -133,7 +133,7 @@ All values, checks and sources are in `04_Munich_Data.md`. Where it differs from
 - Imbalance prices (reBAP): found and tested by Chinmay (50Hertz, 35,040 values).
 
 ## Next step
-1. Team agrees decisions D1-D7 in `05_Project_Plan.md` and sends the questions to the professor (by 30 Dec).
+1. Get Chinmay's and Saakshi's OK on D1 to D5, choose the two AIs, and send the questions to the professor (by 30 Dec).
 2. Then write the overall specification, before any code.
 
 ## AI development log
